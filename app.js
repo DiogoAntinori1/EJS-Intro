@@ -15,6 +15,19 @@ app.get("/", (req, res) => {
     res.render("index.ejs");
 });
 
+// URL parameters
+app.get("/message/:message/:author", (req, res) => {
+    console.log(req.params);
+    res.send(`Messages: Author: ${req.params.author}, Message: ${req.params.message}`);
+});
+
+// URL queries
+app.get("/content", (req, res) => {
+    console.log(req.query);
+    res.send(`More content!! Content: ${req.query.content}`);
+})
+
+
 app.get("/sign-up", (req, res) => {
     res.render("sign-up.ejs");
 })
@@ -46,7 +59,8 @@ app.post("/login", (req, res) => {
         }
     });
     res.render("login.ejs", { loginError: "Username not found" });
-})
+    // let loginError = "Username not found"
+});
 
 app.get("/welcome", (req, res) => {
     console.log(`Welcome page current user is: ${currentUser} with the username: ${currentUser.username}`)
